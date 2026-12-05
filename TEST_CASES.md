@@ -2,7 +2,7 @@
 
 > **Test Date:** 2026-12-05 (UTC+7)
 > **Environment:** Windows, Node.js `v24.15.0`, Vite dev server (`http://localhost:5173`), Headless Chromium (Microsoft Edge via Playwright)
-> **Viewport Verified:** Desktop `1440x900` & Mobile `390x844`
+> **Viewport Verified:** Desktop `1440x900`, Tablet `768x1024`, & Mobile `390x844`
 > **API Context:** Live API `https://lamir.vn/api/contacts` returned `HTTP 502 Bad Gateway` during audit; therefore CRUD functional tests (`TC-01` – `TC-08`) were executed end-to-end against **DEMO MODE (Mock API)**, error & offline isolation tests (`TC-09` – `TC-11`) were executed across both **DEMO MODE Error Simulation** and **REAL API mode** (including browser offline state).
 
 ---
@@ -248,6 +248,16 @@
   - Browser E2E: HTTP `500` rendered clean `Failed to Load Contacts` error state (`500: Simulated 500 internal server error.`) without stack traces and logged `statusCode = 500` in API Monitor.
   - Automated integration: All 9 error scenarios + real `GET https://lamir.vn/api/contacts` (`502 Bad Gateway`, `code: BAD_GATEWAY`) passed normalization without throwing unhandled exceptions.
 - **Status:** `PASS`
+
+---
+
+## Responsive Testing Matrix (Verified via Playwright Production Preview)
+
+| Test ID | Viewport | Thiết bị đại diện | Hạng mục kiểm tra | Kết quả thực tế | Bằng chứng ảnh | Status |
+|---|---|---|---|---|---|---|
+| `RS-01` | `1440x900` | Desktop | Fixed Sidebar (`256px`), 4-column Dashboard stats, 6-column Contacts table, Modals (`Add/Edit`, `Delete Confirm`), `REAL API` Error State | Hiển thị đầy đủ không tràn ngang (`horizontal_overflow: false`), `0` page errors, `0` console errors | [01-dashboard.png](./docs/screenshots/01-dashboard.png), [09-delete-confirm-modal.png](./docs/screenshots/09-delete-confirm-modal.png), [10-real-api-error.png](./docs/screenshots/10-real-api-error.png) | **PASS** |
+| `RS-02` | `768x1024` | Tablet | Hamburger menu thay Sidebar cố định, lưới Stat Cards 2 cột, Dashboard & Contacts không tràn khung trang | `hamburger_visible: true`, `horizontal_overflow: false` trên cả Dashboard và Contacts, bố cục cân đối | [11-tablet-responsive.png](./docs/screenshots/11-tablet-responsive.png) | **PASS** |
+| `RS-03` | `390x844` | Mobile | Mở/đóng Slide-over Navigation Drawer, Banner & Toolbar xếp dọc gọn gàng, bảng Contacts cuộn ngang độc lập | `drawer_visible: true`, `horizontal_overflow: false` trên trang gốc, các nút hành động không chồng lấn | [08-mobile-responsive.png](./docs/screenshots/08-mobile-responsive.png), [12-mobile-drawer-open.png](./docs/screenshots/12-mobile-drawer-open.png) | **PASS** |
 
 ---
 

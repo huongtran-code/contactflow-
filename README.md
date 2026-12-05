@@ -205,20 +205,24 @@ All screenshots below were captured directly from the live production build (`di
 ### Dashboard Overview
 ![ContactFlow Dashboard](./docs/screenshots/01-dashboard.png)
 
-### Contact Management & Create/Edit Form
+### Contact Management, Create/Edit & Delete Confirmation
 ![ContactFlow Contacts List](./docs/screenshots/02-contacts-list.png)
 ![ContactFlow Add Contact Modal](./docs/screenshots/03-contact-form-modal.png)
+![ContactFlow Delete Confirmation Modal](./docs/screenshots/09-delete-confirm-modal.png)
 
 ### Real-Time API Monitor
 ![ContactFlow API Monitor](./docs/screenshots/04-api-monitor.png)
 
-### HTTP Error Handling & Settings
-![ContactFlow Error Handling](./docs/screenshots/05-error-handling.png)
+### HTTP Error Handling (Demo Simulation & Real API Isolation) & Settings
+![ContactFlow Demo 500 Error Handling](./docs/screenshots/05-error-handling.png)
+![ContactFlow Real API Error State](./docs/screenshots/10-real-api-error.png)
 ![ContactFlow Settings](./docs/screenshots/06-settings.png)
 
-### In-App Documentation & Mobile Responsive View
+### In-App Documentation & Responsive Views (Tablet & Mobile)
 ![ContactFlow Documentation](./docs/screenshots/07-documentation.png)
+![ContactFlow Tablet View](./docs/screenshots/11-tablet-responsive.png)
 ![ContactFlow Mobile View](./docs/screenshots/08-mobile-responsive.png)
+![ContactFlow Mobile Drawer Open](./docs/screenshots/12-mobile-drawer-open.png)
 
 ---
 
@@ -256,6 +260,9 @@ npm run dev
 # Run ESLint check
 npm run lint
 
+# Run automated unit & integration tests (Node built-in test runner)
+npm test
+
 # Build production bundle
 npm run build
 
@@ -283,7 +290,8 @@ For step-by-step usage instructions (viewing, searching, creating, editing, dele
 
 ## 11. Testing
 
-- **Functional E2E Testing (Playwright against live dev server):** `11/11 PASS` across Demo Mode CRUD, validation, error simulation, and Real API offline/isolation scenarios (`TC-01` – `TC-11`). Live write CRUD against `https://lamir.vn/api/contacts` remains transparently marked **`BLOCKED (502 Bad Gateway)`**. See [TEST_CASES.md](./TEST_CASES.md).
+- **Automated Test Suite (`npm test`) & CI:** Reproducible Node built-in test suite in [`tests/contactflow.test.js`](./tests/contactflow.test.js) (validation, sensitive redaction, full Demo CRUD, all 9 error scenarios, HTML `502 Bad Gateway` normalization, and API Monitor logging) paired with GitHub Actions CI ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)) running `lint` -> `test` -> `build` on Node 20 & 22.
+- **Functional & Responsive E2E Testing (Playwright):** `11/11 PASS` functional cases (`TC-01` – `TC-11`) plus `3/3 PASS` responsive checks (`Desktop 1440x900`, `Tablet 768x1024`, `Mobile 390x844`). Live write CRUD against `https://lamir.vn/api/contacts` remains transparently marked **`BLOCKED (502 Bad Gateway)`**. See [TEST_CASES.md](./TEST_CASES.md).
 - **Service & Error Normalization Verification:** Verified all 9 error paths (`400`, `401`, `403`, `404`, `500`, `Network Error`, `Timeout`, `Invalid JSON`, `API Not Responding`), sensitive field redaction (`[REDACTED]`), and live `502 Bad Gateway` handling against `https://lamir.vn/api/contacts`.
 - **Operational Runbook:** L1/L2 troubleshooting procedures for 7 production scenarios are documented in [TROUBLESHOOTING.md](./TROUBLESHOOTING.md).
 
