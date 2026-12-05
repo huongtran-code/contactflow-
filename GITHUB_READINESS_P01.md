@@ -12,7 +12,7 @@
 |---|---|---|---|
 | `.gitignore` | Chỉnh sửa | Hoàn tất | Giữ toàn bộ quy tắc cũ, bổ sung `.env`, `.env.*`, `!.env.example`, `build/`, log files và cấu hình IDE cá nhân. |
 | `LICENSE` | Tạo mới | Hoàn tất | Giấy phép **MIT chuẩn** (`1071 bytes`) với `Copyright (c) 2026 huongtran-code` theo xác nhận của người dùng. |
-| `package.json` | Chỉnh sửa | Hoàn tất | Đã bổ sung `description`, `author: "huongtran-code"`, `license: "MIT"`; giữ nguyên 100% `scripts`, `dependencies` (4), `devDependencies` (9). Không thêm `repository` do chưa có URL GitHub chính thức. |
+| `package.json` | Chỉnh sửa | Hoàn tất | Đã bổ sung `description`, `author: "huongtran-code"`, `license: "MIT"`, và `repository: https://github.com/huongtran-code/contactflow-.git`; giữ nguyên 100% `scripts` gốc, `dependencies` (4), `devDependencies` (9). |
 | `.git/` | Khởi tạo & đổi nhánh | Hoàn tất | Đã chạy `git init` và `git branch -M main`; `0` file được stage/commit. |
 | `GITHUB_READINESS_P01.md` | Tạo & cập nhật | Hoàn tất | Báo cáo kiểm tra và nghiệm thu P0.1 hoàn chỉnh. |
 
@@ -73,7 +73,7 @@ Thumbs.db
 ```
 - **Kiểm tra hợp lệ JSON:** `PASS` (`json.load` hợp lệ).
 - **Giữ nguyên 100%:** `scripts`, `dependencies` (4 packages), `devDependencies` (9 packages) không thay đổi phiên bản hay cấu hình.
-- **Trường `repository`:** Chưa thêm vì người dùng xác nhận chưa tạo URL GitHub chính thức (tuân thủ nguyên tắc không điền URL giả).
+- **Trường `repository`:** Đã bổ sung URL GitHub chính thức `https://github.com/huongtran-code/contactflow-.git`.
 
 ---
 
@@ -163,7 +163,7 @@ nothing added to commit but untracked files present (use "git add" to track)
 | 1 | Kiểm tra & cập nhật `.gitignore` (`.env`, `.env.*`, giữ `!.env.example`, `node_modules/`, `dist/`, `build/`, logs, IDE) mà không xóa quy tắc cũ | **PASS** | Xác minh trực tiếp bằng `git check-ignore -v` và `git status`. |
 | 2 | Tạo file `LICENSE` với nội dung MIT chuẩn, điền đúng `Copyright Holder` (`huongtran-code`) và `Year` (`2026`) theo xác nhận | **PASS** | Đã tạo `LICENSE` (1071 bytes), kiểm tra chuẩn MIT thành công. |
 | 3 | Bổ sung `description`, `author`, `license` vào `package.json`; kiểm tra JSON hợp lệ; giữ nguyên dependencies & scripts | **PASS** | Đã xác minh bằng `json.load` (`author: "huongtran-code"`, `license: "MIT"`, 4 deps / 9 devDeps giữ nguyên). |
-| 4 | Chỉ bổ sung `repository` khi có URL GitHub chính thức | **PASS (Deferred by rule)** | Người dùng xác nhận chưa có URL GitHub chính thức -> chủ động chưa thêm để không tạo URL giả. |
+| 4 | Bổ sung `repository` bằng URL GitHub chính thức | **PASS** | Đã cập nhật `https://github.com/huongtran-code/contactflow-.git` vào `package.json` và gắn remote `origin`. |
 | 5 | Khởi tạo Git (`git init`) & đổi nhánh sang `main` (`git branch -M main`) | **PASS** | `git status` hiển thị `On branch main`, `git ls-files` = `0` tracked files (chưa add/commit/push). |
 | 6 | Xác minh `.env` bị chặn và `.env.example` được giữ lại | **PASS** | `git check-ignore -v .env .env.example` xác nhận `.env` bị ignore, `.env.example` không bị ignore. |
 | 7 | Quét thông tin nhạy cảm trên mã nguồn & tài liệu | **PASS** | Quét 40 file -> `0` phát hiện; `0` bí mật trong lịch sử Git. |

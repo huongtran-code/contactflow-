@@ -5,6 +5,10 @@
   "description": "ContactFlow – Contact Management System with REST API integration, real-time API Monitor, error handling, and Application Support documentation.",
   "author": "huongtran-code",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/huongtran-code/contactflow-.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
