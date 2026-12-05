@@ -210,3 +210,4 @@ describe('ContactFlow — Error Handling & HTML 502 Normalization', () => {
     assert.match(normalized.userMessage, /502 Bad Gateway/i);
   });
 });
+
