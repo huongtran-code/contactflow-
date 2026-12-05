@@ -191,3 +191,4 @@ flowchart TD
   - Response / Error Message: `<error message or HTML status>`
 - **Attachments:** Screenshot of API Monitor + Browser DevTools Network tab
 ```
+

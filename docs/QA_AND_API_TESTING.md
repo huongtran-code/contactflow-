@@ -196,3 +196,4 @@ curl -i -X OPTIONS -H "Origin: http://localhost:5173" -H "Access-Control-Request
 | `BUG-QA-01` | Medium | `TC-09` (E2E Settings) | `demoLatencyMs = 260` vi phạm `step={50}` trên `<input type="number">` khiến HTML5 validation chặn lưu Settings. | Đổi mặc định thành `250` (`src/utils/config.js`) và `step={10}` (`src/pages/SettingsPage.jsx`). | **Fixed & Verified** |
 | `BUG-QA-02` | Low | Fresh load Console check | Thiếu favicon gây lỗi `404` cho `/favicon.ico`. | Thêm inline SVG favicon trong `index.html`. | **Fixed & Verified (`0` errors)** |
 | `BUG-QA-03` | Low | Visual audit (`07-documentation.png`) | Một số chuỗi kỹ thuật trong `src/pages/DocumentationPage.jsx` hiển thị dấu backtick thô. | Thay toàn bộ bằng thẻ `<code>` và chụp lại bộ ảnh sạch từ bản production `dist/`. | **Fixed & Verified** |
+
